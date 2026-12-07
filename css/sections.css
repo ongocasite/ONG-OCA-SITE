@@ -112,3 +112,118 @@ body.dark-mode .carousel-overlay {
   gap: 2rem;
   margin-top: 2rem;
 }
+
+
+
+
+
+
+/* Estilos base aplicados a todos os Papais Noéis */
+.santa,
+.santa-1,
+.santa-2,
+.santa-3 {
+  position: fixed !important; /* fixa naço elemento na tela, fora do fluxo normal */
+  top: 80px; /* posição vertical inicial */
+  left: -300px; /* começa fora da tela à esquerda */
+  width: 250px; /* largura da imagem */
+  z-index: 999999 !important; /* garante que fique acima de quase tudo */
+  opacity: 0.9; /* leve transparência */
+  pointer-events: none; /* impede que bloqueie cliques do usuário */
+}
+
+/* Define a animação de voo horizontal */
+@keyframes fly {
+  0% {
+    transform: translateX(-300px) translateY(0); /* começa fora da tela */
+  }
+  50% {
+    transform: translateX(calc(100vw + 300px)) translateY(-40px); /* atravessa a tela */
+  }
+  100% {
+    transform: translateX(-300px) translateY(0); /* reinicia o ciclo */
+  }
+}
+
+/* Papai Noel 1: voo mais rápido */
+.santa-1 {
+  animation: fly 12s linear infinite; /* duração, tipo e repetição */
+}
+
+/* Papai Noel 2: voo mais lento e posição diferente */
+.santa-2 {
+  animation: fly 15s linear infinite; /* mais devagar */
+  top: 140px; /* posição vertical diferente */
+  opacity: 0.7; /* mais transparente */
+  animation-delay: 3s; /* atraso inicial */
+}
+
+/* Papai Noel 3: voo ainda mais lento */
+.santa-3 {
+  animation: fly 18s linear infinite; /* ainda mais devagar */
+  top: 40px; /* posição mais alta */
+  opacity: 0.8; /* transparência intermediária */
+  animation-delay: 6s; /* atraso maior */
+}
+
+/* Animação onde o Papai Noel vai e volta, virando o lado */
+@keyframes fly2 {
+  0% {
+    transform: translateX(-300px) scaleX(1); /* começa indo para a direita */
+  }
+  49% {
+    transform: translateX(calc(100vw + 300px)) scaleX(1); /* chega ao final */
+  }
+  50% {
+    transform: translateX(calc(100vw + 300px)) scaleX(-1); /* vira a imagem */
+  }
+  100% {
+    transform: translateX(-300px) scaleX(-1); /* volta para a esquerda */
+  }
+}
+
+/* Aplica a animação fly2 ao Papai Noel 1 */
+.santa-1 {
+  animation: fly2 12s linear infinite;
+}
+
+/* Aplica a animação fly2 ao Papai Noel 2 */
+.santa-2 {
+  animation: fly2 15s linear infinite;
+}
+
+/* Aplica a animação fly2 ao Papai Noel 3 */
+.santa-3 {
+  animation: fly2 18s linear infinite;
+}
+
+/* Container que segura todos os flocos de neve */
+#snow-container {
+  position: fixed; /* fixa na tela */
+  top: 0; /* começa no topo */
+  left: 0; /* começa à esquerda */
+  width: 100%; /* largura total da tela */
+  height: 100%; /* altura total da tela */
+  pointer-events: none; /* não bloqueia cliques */
+  z-index: 999998; /* fica abaixo dos Papais Noéis */
+}
+
+/* Estilo de cada floco de neve */
+.snowflake {
+  position: absolute; /* permite posição livre */
+  top: -10px; /* começa um pouco acima da tela */
+  color: rgb(13, 247, 91); /* cor do floco */
+  font-size: 12px; /* tamanho base */
+  opacity: 0.8; /* transparência */
+  animation: fall linear infinite; /* animação de queda */
+}
+
+/* Animação de queda da neve */
+@keyframes fall {
+  0% {
+    transform: translateY(0); /* começa no topo */
+  }
+  100% {
+    transform: translateY(110vh); /* cai até fora da tela */
+  }
+}
