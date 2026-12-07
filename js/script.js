@@ -7,34 +7,32 @@ document.addEventListener("DOMContentLoaded", function () {
     siteInitialized = true;
 
   // Carrossel Hero
-  let currentSlide = 0;
-  const slides = document.querySelectorAll(".carousel-slide");
-  const dots = document.querySelectorAll(".carousel-controls .carousel-dot");
-  let isTransitioning = false;
+let currentSlide = 0;
+let isTransitioning = false;
 
-  function showSlide(n) {
-    if (isTransitioning) return;
-    isTransitioning = true;
+function showSlide(n) {
+  // busca na hora, porque o hero é injetado por components.js
+  const slides = document.querySelectorAll("#home .carousel-slide");
+  const dots = document.querySelectorAll("#home .carousel-controls .carousel-dot");
 
-    slides.forEach((slide) => slide.classList.remove("active"));
-    dots.forEach((dot) => dot.classList.remove("active"));
+  if (!slides.length || isTransitioning) return;
+  isTransitioning = true;
 
-    currentSlide = (n + slides.length) % slides.length;
-    slides[currentSlide].classList.add("active");
-    dots[currentSlide].classList.add("active");
+  slides.forEach((slide) => slide.classList.remove("active"));
+  dots.forEach((dot) => dot.classList.remove("active"));
 
-    setTimeout(() => (isTransitioning = false), 1000);
-  }
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add("active");
+  if (dots[currentSlide]) dots[currentSlide].classList.add("active");
 
-  window.goToSlide = function (n) {
-    showSlide(n);
-  };
+  setTimeout(() => (isTransitioning = false), 1000);
+}
 
-  function nextSlide() {
-    showSlide(currentSlide + 1);
-  }
+window.goToSlide = function (n) {
+  showSlide(n);
+};
 
-  setInterval(nextSlide, 20000);
+setInterval(() => showSlide(currentSlide + 1), 20000);
 
   // Carrossel Depoimentos
   let currentDepoimento = 0;
@@ -86,6 +84,50 @@ document.addEventListener("DOMContentLoaded", function () {
       icon.style.transform = "rotate(0deg)";
     }
   };
+
+
+
+  
+
+// Função que cria um floco de neve
+function createSnowflake() {
+  // Cria um elemento div
+  const snowflake = document.createElement("div");
+
+  // Adiciona a classe snowflake
+  snowflake.classList.add("snowflake");
+
+  // Define o símbolo do floco
+  snowflake.textContent = "❄"; // pode trocar por outro caractere
+
+  // Define posição horizontal aleatória
+  snowflake.style.left = Math.random() * 100 + "vw";
+
+  // Define tamanho aleatório do floco
+  snowflake.style.fontSize = Math.random() * 10 + 10 + "px";
+
+  // Define duração aleatória da animação
+  const duration = Math.random() * 5 + 5; // entre 5 e 10 segundos
+  snowflake.style.animationDuration = duration + "s";
+
+  // Define opacidade aleatória
+  snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+
+  // Adiciona o floco dentro do container
+  document.getElementById("snow-container").appendChild(snowflake);
+
+  // Remove o floco depois que a animação termina
+  setTimeout(() => {
+    snowflake.remove();
+  }, duration * 1000);
+}
+
+// Cria flocos de neve continuamente a cada 150ms
+setInterval(createSnowflake, 150);
+
+
+
+
 
   // Modais
   window.openModal = function () {
